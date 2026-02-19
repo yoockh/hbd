@@ -671,16 +671,63 @@
     }
 
     /* Schedule bursts every 1.2s, start immediately then repeat */
+
+    /* Get the card rect once — used to keep bursts out of it */
+    const cardEl  = document.querySelector('.finale-center');
+    const pad     = 40; // extra clearance around card in px
+
+    function burstOutsideCard() {
+      const cr = cardEl ? cardEl.getBoundingClientRect() : null;
+      let cx, cy;
+      if (!cr) {
+        cx = 0.15 * cv.width  + Math.random() * 0.7 * cv.width;
+        cy = 0.1  * cv.height + Math.random() * 0.55 * cv.height;
+      } else {
+        const left   = cr.left   - pad;
+        const right  = cr.right  + pad;
+        const top    = cr.top    - pad;
+        const bottom = cr.bottom + pad;
+
+        /* Four peripheral zones (top-strip, bottom-strip, left-strip, right-strip) */
+        /* Weight each zone by its approximate area so distribution looks natural */
+        const topH    = Math.max(0, top);
+        const botH    = Math.max(0, cv.height - bottom);
+        const midH    = bottom - top;   // height of the card band
+        const leftW   = Math.max(0, left);
+        const rightW  = Math.max(0, cv.width - right);
+
+        const total = topH * cv.width + botH * cv.width + midH * leftW + midH * rightW;
+        let rng = Math.random() * total;
+
+        if ((rng -= topH * cv.width) <= 0) {
+          // top strip — full width, above card
+          cx = Math.random() * cv.width;
+          cy = Math.random() * topH;
+        } else if ((rng -= botH * cv.width) <= 0) {
+          // bottom strip — full width, below card
+          cx = Math.random() * cv.width;
+          cy = bottom + Math.random() * botH;
+        } else if ((rng -= midH * leftW) <= 0) {
+          // left strip — left of card, card-band height
+          cx = Math.random() * leftW;
+          cy = top + Math.random() * midH;
+        } else {
+          // right strip — right of card, card-band height
+          cx = right + Math.random() * rightW;
+          cy = top + Math.random() * midH;
+        }
+      }
+      burst(cx, cy);
+    }
+
     function scheduleBurst() {
       if (!finaleOverlay.classList.contains('active')) return;
-      const cx = 0.15 * cv.width + Math.random() * 0.7 * cv.width;
-      const cy = 0.1  * cv.height + Math.random() * 0.55 * cv.height;
-      burst(cx, cy);
+      burstOutsideCard();
       setTimeout(scheduleBurst, 1100 + Math.random() * 600);
     }
     // fire first 2 bursts immediately for impact
-    burst(cv.width * 0.3,  cv.height * 0.28);
-    burst(cv.width * 0.72, cv.height * 0.22);
+    burstOutsideCard();
+    burstOutsideCard();
     setTimeout(scheduleBurst, 1000);
 
     function draw5Star(ctx, x, y, r, color, alpha) {
