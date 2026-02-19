@@ -567,12 +567,40 @@ body.anim-letter .letter-body .closing[style*='--reveal-delay'] {
 
 .finale-center {
   position:relative; z-index:1;
-  text-align:center; padding:2rem 2.5rem;
+  text-align:center;
+  max-width:480px; width:90%;
+  padding:3.2rem 3rem 3.4rem;
+
+  /* deep midnight-blue glass card */
+  background: rgba(6, 14, 30, 0.82);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border-radius:12px;
+  border:1px solid rgba(201,165,80,.45);
+  box-shadow:
+    0 0 0 1px rgba(201,165,80,.12),
+    0 12px 60px rgba(0,0,0,.7),
+    inset 0 1px 0 rgba(255,255,255,.04);
+  animation:borderGlow 5s ease-in-out infinite;
+}
+/* Gold top bar */
+.finale-center::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  border-radius:12px 12px 0 0;
+  background:linear-gradient(90deg,transparent,var(--gold) 35%,var(--gold-light) 65%,transparent);
+}
+/* Subtle corner star */
+.finale-center::after {
+  content:'✦';
+  position:absolute; bottom:1.1rem; right:1.4rem;
+  font-size:.9rem; color:rgba(201,165,80,.25);
+  animation:spinSlow 18s linear infinite;
 }
 
 .finale-flower {
   display:block; font-size:5rem; line-height:1;
-  margin-bottom:2.4rem;
+  margin-bottom:2.2rem;
   filter:drop-shadow(0 0 28px rgba(255,180,180,.55));
   animation:floatY 4s ease-in-out infinite, breathe 4s ease-in-out infinite;
 }
