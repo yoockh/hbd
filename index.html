@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Anta Hillum Maulana</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- SECTION 1 INTRO -->
+  <section id="intro" class="section active" aria-label="Cinematic intro">
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Moon SVG top-right -->
+    <svg class="intro-moon" aria-hidden="true" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="45" cy="45" r="40" fill="none" stroke="rgba(168,208,230,0.15)" stroke-width="1"/>
+      <path d="M55 15 C30 18 18 38 22 58 C26 78 48 88 65 80 C45 78 30 62 32 44 C34 28 50 18 55 15Z" fill="rgba(168,208,230,0.22)"/>
+      <circle cx="20" cy="22" r="1.5" fill="rgba(255,255,220,0.6)"/>
+      <circle cx="72" cy="18" r="1"   fill="rgba(255,255,220,0.5)"/>
+      <circle cx="15" cy="58" r="1"   fill="rgba(255,255,220,0.4)"/>
+      <circle cx="78" cy="65" r="1.5" fill="rgba(255,255,220,0.5)"/>
+    </svg>
+
+    <!-- Tom the Cat (left) -->
+    <svg class="char-tom" aria-hidden="true" viewBox="0 0 130 220" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="65" cy="155" rx="42" ry="50" fill="rgba(138,174,201,0.6)"/>
+      <circle  cx="65" cy="82"  r="38"          fill="rgba(138,174,201,0.65)"/>
+      <polygon points="32,58 20,20 50,45"         fill="rgba(138,174,201,0.55)"/>
+      <polygon points="98,58 110,20 80,45"        fill="rgba(138,174,201,0.55)"/>
+      <polygon points="35,54 25,30 48,46"         fill="rgba(100,140,165,0.3)"/>
+      <polygon points="95,54 105,30 82,46"        fill="rgba(100,140,165,0.3)"/>
+      <ellipse cx="52" cy="80" rx="10" ry="12"   fill="rgba(200,240,255,0.7)"/>
+      <ellipse cx="78" cy="80" rx="10" ry="12"   fill="rgba(200,240,255,0.7)"/>
+      <ellipse cx="54" cy="82" rx="5"  ry="7"    fill="rgba(20,40,70,0.75)"/>
+      <ellipse cx="80" cy="82" rx="5"  ry="7"    fill="rgba(20,40,70,0.75)"/>
+      <circle  cx="55" cy="80" r="2"             fill="rgba(255,255,255,0.8)"/>
+      <circle  cx="81" cy="80" r="2"             fill="rgba(255,255,255,0.8)"/>
+      <ellipse cx="65" cy="96" rx="5" ry="3.5"   fill="rgba(180,120,140,0.6)"/>
+      <path d="M58 100 Q65 108 72 100" stroke="rgba(80,50,60,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <line x1="22" y1="91"  x2="56" y2="95"  stroke="rgba(200,228,245,0.35)" stroke-width="1.2"/>
+      <line x1="22" y1="96"  x2="56" y2="97"  stroke="rgba(200,228,245,0.35)" stroke-width="1.2"/>
+      <line x1="108" y1="91" x2="74" y2="95"  stroke="rgba(200,228,245,0.35)" stroke-width="1.2"/>
+      <line x1="108" y1="96" x2="74" y2="97"  stroke="rgba(200,228,245,0.35)" stroke-width="1.2"/>
+      <path d="M107 185 C135 175 145 140 120 130" stroke="rgba(138,174,201,0.5)" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <ellipse cx="45" cy="200" rx="18" ry="10" fill="rgba(110,150,180,0.5)"/>
+      <ellipse cx="85" cy="200" rx="18" ry="10" fill="rgba(110,150,180,0.5)"/>
+      <path d="M35 130 Q65 125 95 130" stroke="rgba(100,140,165,0.25)" stroke-width="3" fill="none"/>
+      <path d="M38 144 Q65 138 92 144" stroke="rgba(100,140,165,0.25)" stroke-width="3" fill="none"/>
+    </svg>
+
+    <!-- Jerry the Mouse (right) -->
+    <svg class="char-jerry" aria-hidden="true" viewBox="0 0 90 170" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="45" cy="118" rx="26" ry="36"  fill="rgba(200,169,110,0.55)"/>
+      <circle  cx="45" cy="65"  r="28"            fill="rgba(200,169,110,0.6)"/>
+      <circle  cx="20" cy="40"  r="18"            fill="rgba(200,169,110,0.5)"/>
+      <circle  cx="70" cy="40"  r="18"            fill="rgba(200,169,110,0.5)"/>
+      <circle  cx="20" cy="40"  r="13"            fill="rgba(180,120,110,0.3)"/>
+      <circle  cx="70" cy="40"  r="13"            fill="rgba(180,120,110,0.3)"/>
+      <ellipse cx="36" cy="62"  rx="7"  ry="8"    fill="rgba(60,120,100,0.75)"/>
+      <ellipse cx="54" cy="62"  rx="7"  ry="8"    fill="rgba(60,120,100,0.75)"/>
+      <ellipse cx="37" cy="63"  rx="3.5" ry="4.5" fill="rgba(10,30,20,0.8)"/>
+      <ellipse cx="55" cy="63"  rx="3.5" ry="4.5" fill="rgba(10,30,20,0.8)"/>
+      <circle  cx="38" cy="61"  r="1.5"           fill="rgba(255,255,255,0.85)"/>
+      <circle  cx="56" cy="61"  r="1.5"           fill="rgba(255,255,255,0.85)"/>
+      <ellipse cx="45" cy="74"  rx="4"  ry="3"    fill="rgba(220,120,130,0.65)"/>
+      <path d="M40 78 Q45 84 50 78" stroke="rgba(150,80,90,0.4)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <line x1="4"  y1="70" x2="38" y2="73"       stroke="rgba(220,195,150,0.4)" stroke-width="1"/>
+      <line x1="4"  y1="75" x2="38" y2="76"       stroke="rgba(220,195,150,0.4)" stroke-width="1"/>
+      <line x1="86" y1="70" x2="52" y2="73"       stroke="rgba(220,195,150,0.4)" stroke-width="1"/>
+      <line x1="86" y1="75" x2="52" y2="76"       stroke="rgba(220,195,150,0.4)" stroke-width="1"/>
+      <path d="M45 154 C55 162 68 165 72 158" stroke="rgba(180,140,90,0.5)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="34" cy="152" rx="12" ry="7"    fill="rgba(170,130,80,0.5)"/>
+      <ellipse cx="56" cy="152" rx="12" ry="7"    fill="rgba(170,130,80,0.5)"/>
+      <ellipse cx="45" cy="112" rx="12" ry="16"   fill="rgba(230,210,170,0.35)"/>
+      <ellipse cx="18" cy="108" rx="7"  ry="5"    fill="rgba(200,169,110,0.5)" transform="rotate(-20 18 108)"/>
+      <ellipse cx="72" cy="108" rx="7"  ry="5"    fill="rgba(200,169,110,0.5)" transform="rotate(20 72 108)"/>
+    </svg>
+
+    <!-- Main typing text -->
+    <div class="intro-text-wrap">
+      <p class="intro-label">&#10022; &nbsp; a birthday gift &nbsp; &#10022;</p>
+      <div id="typing-line"><span id="typing-cursor"></span></div>
+      <div id="intro-sub">
+        We were Tom and Jerry.<br>
+        You were the temper.<br>
+        I was the trouble.
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 2 GAME -->
+  <section id="game" class="section" aria-label="Catch the memories game">
+    <div id="hearts-arena" aria-hidden="true"></div>
+
+    <div class="game-header">
+      <h2 class="game-title">Catch The Memories</h2>
+      <div class="game-hud">
+        <div class="hud-item">
+          <div class="hud-label">Waktu</div>
+          <div class="hud-value" id="hud-time">30</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label">Score</div>
+          <div class="hud-value" id="hud-score">0 / 7</div>
+        </div>
+      </div>
+      <p class="game-hint">Klik bintang &amp; bunga &amp; mahkota yang jatuh &mdash; kumpulkan 7 dalam 30 detik ⭐</p>
+    </div>
+
+    <!-- FAIL overlay -->
+    <div class="game-overlay" id="overlay-fail" role="alert" aria-live="assertive">
+      <div class="overlay-character text-char">&#128049;</div>
+      <p class="overlay-msg">Jerry masih butuh Tom<br>buat menang satu kali lagi.</p>
+      <button class="soft-btn" id="retry-btn" aria-label="Coba lagi">&#8634; &nbsp; Coba Lagi</button>
+    </div>
+
+    <!-- WIN overlay -->
+    <div class="game-overlay" id="overlay-win" role="alert" aria-live="polite">
+      <div class="overlay-character">
+        <svg width="160" height="130" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg" style="display:block">
+          <!-- letter pages sticking out above envelope -->
+          <rect x="48" y="6" width="64" height="50" rx="3" fill="#fffef8" stroke="rgba(201,165,80,.35)" stroke-width="1.5"/>
+          <line x1="62" y1="20" x2="100" y2="20" stroke="rgba(180,140,70,.3)" stroke-width="1.3"/>
+          <line x1="62" y1="28" x2="100" y2="28" stroke="rgba(180,140,70,.3)" stroke-width="1.3"/>
+          <line x1="62" y1="36" x2="90"  y2="36" stroke="rgba(180,140,70,.3)" stroke-width="1.3"/>
+          <line x1="62" y1="44" x2="96"  y2="44" stroke="rgba(180,140,70,.3)" stroke-width="1.3"/>
+          <!-- envelope shadow -->
+          <rect x="13" y="46" width="140" height="82" rx="7" fill="rgba(160,120,60,.12)"/>
+          <!-- envelope body -->
+          <rect x="10" y="42" width="140" height="82" rx="7" fill="#fffcf2" stroke="rgba(201,165,80,.55)" stroke-width="2"/>
+          <!-- back fold lines (bottom triangle) -->
+          <line x1="10"  y1="124" x2="55"  y2="84" stroke="rgba(201,165,80,.22)" stroke-width="1.4"/>
+          <line x1="150" y1="124" x2="105" y2="84" stroke="rgba(201,165,80,.22)" stroke-width="1.4"/>
+          <!-- front flap V -->
+          <path d="M10,42 L80,94 L150,42" fill="rgba(201,165,80,.07)" stroke="rgba(201,165,80,.48)" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- wax seal -->
+          <circle cx="80" cy="92" r="19" fill="rgba(185,90,50,.18)" stroke="rgba(200,100,60,.55)" stroke-width="2"/>
+          <circle cx="80" cy="92" r="12" fill="rgba(185,90,50,.12)" stroke="rgba(200,100,60,.32)" stroke-width="1.2"/>
+          <text x="80" y="97" text-anchor="middle" font-size="12" fill="rgba(200,100,60,.85)" font-family="serif" font-weight="bold">&#10022;</text>
+          <!-- sparkle dots around envelope -->
+          <circle cx="22"  cy="58"  r="2" fill="rgba(201,165,80,.5)"/>
+          <circle cx="138" cy="58"  r="2" fill="rgba(201,165,80,.5)"/>
+          <circle cx="18"  cy="80"  r="1.5" fill="rgba(201,165,80,.35)"/>
+          <circle cx="142" cy="80"  r="1.5" fill="rgba(201,165,80,.35)"/>
+          <circle cx="80"  cy="44"  r="2" fill="rgba(201,165,80,.45)"/>
+          <!-- small stars -->
+          <text x="14"  y="46" font-size="8" fill="rgba(201,165,80,.4)" font-family="serif">&#10022;</text>
+          <text x="138" y="46" font-size="8" fill="rgba(201,165,80,.4)" font-family="serif">&#10022;</text>
+        </svg>
+      </div>
+      <p class="overlay-msg">
+        Kamu berhasil!<br>
+        <span style="font-size:0.8em;opacity:0.65;font-style:normal;font-family:'Lato',sans-serif;font-weight:300;letter-spacing:0.05em">Membuka surat&hellip;</span>
+      </p>
+    </div>
+  </section>
+
+
+  <!-- SECTION 3 LETTER -->
+  <section id="letter" class="section" aria-label="Birthday letter">
+    <canvas id="letter-canvas" aria-hidden="true"></canvas>
+    <div class="letter-inner" id="letter-inner">
+      <div class="letter-card">
+
+        <div class="letter-mascot" aria-hidden="true">&#127769;</div>
+
+        <h1 class="letter-recipient">Untuk Anta Hillum Maulana</h1>
+        <p class="letter-from">Sebuah surat kecil &nbsp;&middot;&nbsp; 2026</p>
+
+        <div class="letter-divider" aria-hidden="true">
+          <span class="letter-divider-star">&#10022;</span>
+        </div>
+
+        <div class="letter-body">
+
+          <div class="stanza">
+            <p class="letter-line">Dari kelas 3 Tsanawiyah<br>sampai hari kelulusan,<br>kita lebih sering seperti Tom dan Jerry daripada ketua dan wakil.</p>
+          </div>
+
+          <div class="stanza">
+            <p class="letter-line">Tapi di antara semua itu,<br>ada satu malam yang nggak pernah hilang dari ingatanku.</p>
+          </div>
+
+          <div class="stanza">
+            <p class="letter-line">Malam ketika aku merasa gagal.<br>Ketika kelas kita disebut paling tidak disiplin,<br>padahal aku sudah berusaha sebaik mungkin.</p>
+            <p class="letter-line">Aku nangis.<br>Dan mungkin itu pertama kalinya aku merasa benar-benar kecil.</p>
+          </div>
+
+          <div class="stanza">
+            <p class="letter-line">Tapi kamu nggak marah.<br>Kamu nggak ceramah.<br>Kamu nggak nyalahin.</p>
+            <p class="letter-line">Kamu cuma meluk aku.<br>Lama.</p>
+            <p class="letter-line">Dan entah kenapa,<br>rasanya dunia berhenti sebentar.</p>
+          </div>
+
+          <div class="anta-name letter-line">Kawanku,</div>
+
+          <div class="stanza">
+            <p class="letter-line">kalau suatu hari hidup terasa berat,<br>kalau kamu merasa sendirian,<br>atau merasa tidak cukup baik &mdash;</p>
+            <p class="italic-line letter-line">ingat ini:</p>
+          </div>
+
+          <div class="emphasis letter-line">
+            pernah ada seseorang<br>
+            yang bersyukur kamu ada.<br><br>
+            Termasuk aku.
+          </div>
+
+          <div class="stanza">
+            <p class="letter-line">Terima kasih sudah jadi satu-satunya orang<br>yang memelukku saat aku merasa tidak cukup.</p>
+          </div>
+
+          <div class="salute letter-line">Selamat ulang tahun.</div>
+
+          <div class="closing letter-line">
+            Semoga langkahmu selalu dijaga.<br>
+            Semoga pundakmu tetap kuat &mdash;<br>
+            bukan cuma untuk orang lain,<br>
+            tapi juga untuk dirimu sendiri.
+          </div>
+
+        </div>
+
+        <div class="letter-cta">
+          <button class="cta-btn" id="cta-btn" aria-expanded="false">
+            If life feels heavy, click this.
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FINALE OVERLAY — shown after CTA click -->
+    <div id="finale-overlay" aria-live="polite">
+      <canvas id="finale-canvas" aria-hidden="true"></canvas>
+      <div class="finale-center">
+        <span class="finale-flower" aria-hidden="true">&#127800;</span>
+        <p class="finale-line" data-delay="0.3">You are loved.</p>
+        <p class="finale-line" data-delay="0.9">You were needed.</p>
+        <p class="finale-line" data-delay="1.5">You are remembered.</p>
+        <p class="finale-line" data-delay="2.1">And somewhere,</p>
+        <p class="finale-line" data-delay="2.7">someone still prays for your happiness.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
